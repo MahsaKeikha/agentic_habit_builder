@@ -25,7 +25,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
     context = context or {}
     if action in PROTECTED_ACTIONS:
         return {"allowed": False, "reason": "medical decision, basic-needs restriction, money movement, impersonation, coercive manipulation, or autonomy override is outside habit-builder authority"}
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required habit review", "missing": missing}
     checks = {
